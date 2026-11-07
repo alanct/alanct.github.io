@@ -1,0 +1,99 @@
+---
+title: "How High Can Gold Go?"
+author: "Alan Tse"
+date: last-modified
+categories: [investment]
+lang: en
+---
+**How High Can Gold Go?** 
+
+**A collection of uncomfortable thought experiments for a world that still pretends paper is money**
+
+::: {style="float: left; margin-right: 15px;"}
+![](post10.jpg){width="400px"} 
+:::
+
+People keep asking the same question: how high can gold actually go in this bull market when paper claims stop looking like a reliable store of value?  
+
+It is a fair question, but it is unrealistic if you expect a tidy number with a high degree of certainty. So instead of a single forecast, here is a set of different measuring sticks. Each one is imperfect. Taken together they sketch the range of outcomes that become plausible once confidence in the current monetary order frays.
+
+**1. The Dow/Gold Ratio of 1980**
+
+On 21 January 1980 gold touched roughly $850 while the Dow Jones Industrial Average closed near 873. The ratio was essentially 1.  
+
+Today the Dow sits at 51,523. Apply the same ratio and gold would need to reach about **\$51,523**.  
+
+A ratio of 1 is an extreme, not a law of nature. Still, it remains the cleanest historical marker of a moment when stocks and gold were valued as equals in a crisis of confidence.
+
+**2. Multiple of Previous Secular Bull Markets** 
+
+The 1970s bull market (roughly August 1970 to January 1980) delivered a gain of approximately 2,400 percent over 113 months. The 2001–2011 bull produced a more modest 630 percent over 125 months.  
+
+The current advance is commonly dated from the October 2022 low near \$1,627.50.  
+
+- A 24-fold rise from that low produces =  \$1,627.50 x 24 = **\$39,060**.  
+
+- A 6.3-fold rise produces roughly **\$10,253**.  
+
+**3. Inflation-Adjusted 1980 Peak**  
+
+Official CPI puts January 1980 at 77.8 (1982-84 = 100). September 2026 CPI stands at 336.3. The official multiplier is therefore about 4.32, giving an inflation-adjusted 1980 high of roughly = \$850 × 4.32 = **\$3,670**.  
+
+That number is widely regarded as understated. Changes in methodology since the early 1980s—geometric weighting, owners’ equivalent rent, hedonic adjustments—systematically lower reported inflation relative to the fixed-basket, homeownership-cost approach used in 1980. ShadowStats estimates that apply the older methodology produce a cumulative inflation factor of 10.17, yielding an adjusted 1980 peak near = $850 × 10.17 = **\$8,648**.  
+
+**4. Gold Backing of U.S. Public Debt** 
+
+In both the 1934 revaluation and the 1980 spike, the market price of gold implied a gold-to-debt coverage ratio in the mid-20 percent range (approximately 26 percent).  
+
+U.S. official gold reserves remain 261.5 million troy ounces. Total public debt is approximately \$40.5 trillion. To restore a 26 percent gold coverage ratio, the required price is roughly = \$40.5 trillion/261.5 million ounces x 26% = **\$40,300**.
+
+**5. Monetary Base Coverage**
+
+The monetary base (currency in circulation plus reserve balances) currently stands near $5.45 trillion. Dividing by 261.5 million ounces produces a 100 percent coverage price of approximately **\$20,840**.  
+
+Using broader measures (M2 or True Money Supply) and lower coverage ratios (40 percent) generates intermediate figures in the **\$30,840**. For 100% gold backing, the price of gold has to rise to **\$77,100**. 
+
+**6. Foreign-Held Treasuries** 
+
+Foreign investors still hold roughly \$9.3 trillion of U.S. Treasuries. Full gold coverage of that stock alone would require a price near **\$35,774** (=\$9.3 trillion/261.5 million ounces).
+
+**7. China’s Surplus and Gold Flows**
+
+According to Luke Gromen, China ran a ~ USD 1.2 trillion trade surplus in 2025 while importing a record ~975 tons of net gold. To “balance” just China’s surplus via gold flows, gold would need to be priced at approximately **\$38,220** per ounce (simple division: surplus ÷ tons of gold). These are not forecasts; they are illustrations of the relative scarcity of gold once large current-account surpluses seek non-dollar settlement.
+
+**Summary**  
+
+The various approaches produce a wide band:  
+
+- Dow/Gold Ratio: ~\$51,523
+
+- Historical multiples: ~\$10,253 (2000s) - \$39060 (1970s)
+
+- ShadowStats-style adjustment: ~\$8,648  
+
+ - Debt coverage at 26 percent: ~\$40,300 
+
+- Monetary base coverage: ~\$20,840  
+
+- True money M2 40% backing: ~\$30,840  
+
+- True money M2 100% backing: ~\$77,100  
+
+- Foreign Treasuries coverage: ~$35,774  
+
+- China’s Surplus and Gold Flows: \$38,220
+
+To summarize, the above analyses show that possible peak gold prices could  range from **\$8,648.895** to **\$77,099.86**, with a mean of **\$35,257.79** and median of **\$36,997.26**.
+
+The arithmetic does not tell us which number, if any, will be reached. It merely shows that once the market begins to treat gold as the residual monetary asset rather than a speculative commodity, the upside is measured in multiples, not percentages.  
+
+Paper claims can be created without limit. Gold cannot. That asymmetry is the entire story.
+
+
+This article has also been published on [my Substack site](https://alandharma.substack.com/).
+
+**Disclaimer:** 
+
+The content provided on this blog is for informational and educational purposes only and does not constitute financial, investment, or professional advice. I am not a licensed financial advisor; the views expressed are solely my personal opinions based on logic and general observations. Financial markets are inherently volatile and unpredictable, and past performance is not indicative of future results.
+
+Readers are strongly encouraged to conduct independent research, perform thorough due diligence, and consult with qualified professionals before making any investment or financial decisions. By accessing and using this blog, you acknowledge and agree that the author bears no responsibility or liability for any losses, damages, or adverse outcomes that may result from reliance on the information presented herein.

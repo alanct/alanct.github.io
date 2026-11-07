@@ -16,6 +16,10 @@ website:
             href: blog.zh-Hant.qmd
           - text: "简体中文"
             href: blog.zh-Hans.qmd
+      - text: "Investment Plots" 
+        menu:
+          - text: "Gold Price"  
+            href: Gold.qmd          
       - about.qmd   
       - href: https://buy.stripe.com/5kQdRb4Kd63S6Gv7BZ6Ri00
         text: Buy Me a Coffee

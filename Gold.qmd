@@ -1,0 +1,508 @@
+# How High Can Gold Go?
+
+Gold is returning to the centre of the world’s monetary system.
+
+The following are different methods for estimating how high gold price can rise.
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+#| message: false
+
+library(fredr) 
+library(tidyverse)
+library(lubridate)
+library(WDI)
+library(quantmod)
+library(tidyquant)
+library(zoo)        # for na.locf()
+library(rvest)
+library(stringr)
+library(dplyr)
+library(scales)
+library(httr)
+library(jsonlite)
+
+fredr_set_key("66bb28de3f3aa9006378cee8dc205271") 
+
+# Download historical data from Yahoo
+start_date <- "2000-01-01" 
+suppressMessages(getSymbols("GC=F", src = "yahoo", from = start_date, auto.assign = TRUE))
+
+# Use Adjusted Close prices
+gold_adj <- Ad(`GC=F`)
+gold_df <- fortify.zoo(Ad(`GC=F`)) %>%           # Convert xts to data.frame
+  rename(date = Index, GoldAdj = `GC=F.Adjusted`)
+```
+
+## Based on 1980 Bull Market Record Highs and DOW
+
+Gold peaked at roughly USD 850/oz and the Dow Jones Industrial Average (DOW) closed around 873 on January 21, 1980 (the day of the gold peak). This produced a Dow/Gold ratio of approximately 1.
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+#| message: false
+#| 
+# Download
+getSymbols(c("^DJI"), from = Sys.Date() - 10, auto.assign = TRUE)
+
+# Extract latest close
+# Cl() is a quantmod helper function that pulls out only the Close column.
+DJI <- DJI[complete.cases(DJI), ]
+current_dow  <- as.numeric(tail(Cl(DJI), 1))
+
+# 1980 extreme (ratio ≈ 1)
+eGoldPrice1 <- current_dow / 1
+```
+
+The current Dow Jones Industrial Average (DOW) is **`r format(current_dow,nsmall = 2, big.mark = ",")`**, so gold price can rise to `r format(eGoldPrice1,nsmall = 2, big.mark = ",")` in the current bull market.
+
+## Based on Previous Bull Market Record Highs
+
+The two prior secular gold bull markets are August 1970 to January 1980 for the 1970s bull market, and April 2001 to September 2011 for the 2000s bull market. 
+
+During the secular bull market of the 1970s, gold rose by 2,400% over 113 months. In the 2000s secular bull market, it gained 630% over 125 months. 
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+#| message: false
+
+eGoldPrice2 =24*1627.50
+eGoldPrice3 =6.3*1627.50
+```
+
+The recent bull market starts on October 20, 2022 with a closing price of **USD 1,627.50** per ounce. So if it should rise 24x as the 1970 bull market, its price should rise to **USD `r format(eGoldPrice2,nsmall = 2, big.mark = ",")`**; and **USD `r format(eGoldPrice3,nsmall = 2, big.mark = ",")`** if should rise 6.3x as the second one.
+
+## 1980 Inflation-Adjusted Gold Price of ATH in 1980s 
+
+The all-time high (ATH) gold price from the 1980s bull market is USD 850 per troy ounce, reached on January 21, 1980.
+
+Inflation-adjusted value today using U.S. CPI:
+<!-- (BLS CPI-U, All Urban Consumers) -->
+
+1. January 1980 CPI (1982-84=100 base) ≈ 77.8.
+2. Latest available (September 2026, seasonally adjusted) CPI ≈ 336.3
+<!-- (seasonally adjusted series CPIAUCSL around 336.3; not seasonally adjusted around 336.9). -->
+3. Multiplier ≈ 336.3 / 77.8 ≈ 4.32.
+4. So gold price can rise to USD 850 × 4.32 ≈ USD 3,672 in current dollars.
+<!-- Sources commonly cite a range of roughly $3,300–$3,600 depending on exact CPI series (annual average vs. monthly) and base month; more precise monthly matching for January 1980 to the most recent CPI puts it near the higher end of that range or slightly above -->
+
+Since 1980, however, the U.S. Bureau of Labor Statistics (BLS) ([BLS CPI Data](https://www.bls.gov/cpi/data.htm)) has revised the CPI (specifically the CPI-U for All Urban Consumers) calculation methodology in ways that generates lower reported inflation compared to the 1980 methodology. Major changes include:
+
+1. **Fixed Basket to Geometric Weighting (1980s-1990s)**:
+   - In 1980, CPI used a **fixed basket** of goods and services with weights based on consumer expenditure surveys. This assumed consumers bought the same quantities regardless of price changes.
+   - By 1999, the BLS adopted **geometric weighting** for certain items in the CPI-U, accounting for consumer substitution (e.g., buying chicken if beef prices rise and become hard to afford). This lowers CPI growth since substitution reduces the impact of price increases.
+
+2. **Housing Component Shift (1983)**:
+   - In 1980, the CPI included home ownership costs (e.g., mortgage interest, home prices) directly, which were volatile and heavily weighted (~25% of the index).
+   - In 1983, the BLS switched to **owners’ equivalent rent** (OER), measuring what homeowners might pay to rent their homes. This reduced volatility and lowered reported inflation, especially during housing booms.
+
+3. **Quality Adjustments and Hedonic Models (1980s-Present)**:
+   - Since the 1980s, BLS introduced **hedonic adjustments** for items like electronics, accounting for quality improvements (e.g., a 2025 laptop is "cheaper" than a 1980 computer when adjusted for quality, features and performance).
+
+4. **Basket Updates**:
+   - The CPI basket in 1980 was based on 1972-73 expenditure surveys, updated less frequently (decennially). Since 1998, weights are updated biennially using more recent Consumer Expenditure Surveys.
+   - New goods (e.g., smartphones) and shifts in spending (less on apparel, more on healthcare) alter weights, affecting CPI.
+
+To estimate today’s CPI using the 1980 methodology, we’d need to:
+
+- Use a fixed basket with 1972-73 expenditure weights.
+- Include homeownership costs (e.g., mortgage interest, home prices) instead of OER.
+- Avoid geometric weighting and hedonic adjustments.
+- Then apply the 1980 Laspeyres formula to find out the correct CPI:  
+  \[
+  \text{CPI} = \frac{\sum (p_t \cdot q_0)}{\sum (p_0 \cdot q_0)} \times 100
+  \]
+  where \(p_t\) is current prices, \(p_0\) is base-year prices, and \(q_0\) is base-year quantities.
+
+However, raw price and quantity data for all CPI components using 1972-73 weights isn’t publicly available without significant reconstruction. Instead, we can use [ShadowStats](http://www.shadowstats.com/alternate_data/inflation-charts), which estimate CPI using the 1980 methodology.
+
+ShadowStats (by economist John Williams) provides an **alternative CPI** using the 1980 methodology. According to their data:
+
+- The 1980-based CPI inflation rate is roughly **2-3% higher annually** than the official BLS CPI-U due to fixed weights, homeownership costs, and no hedonic adjustments.
+- Official CPI-U in August 2025 is 317.9 (base 1982-84 = 100).
+- ShadowStats estimates that if the 1980 methodology were used, cumulative inflation since 1980 would be ~2.5-3 times higher than official figures. Their alternate CPI index for 2025 is approximately **700-800** (base 1982-84 = 100).
+
+Rough Calculation using ShadowStats’ estimate:
+
+- Official CPI (August 2025): 317.9.
+- 1980 CPI (January 1980): 77.8.
+- Official inflation factor (2025/1980): $\frac{317.9}{77.8} \approx 4.086$.
+- ShadowStats 1980-based CPI estimate for 2025: ~750 (midpoint of 700-800 for approximation).
+- 1980-based inflation factor: $\frac{750}{77.8} \approx  9.64$.
+
+This suggests ShadowStats inflation factor since 1980 is ~2.36 times higher than the official CPI inflation factor (9.64 ÷ 4.086).
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+#| message: false
+
+# Download CPI data from FRED (CPIAUCSL: CPI for All Urban Consumers, All Items)
+getSymbols("CPIAUCSL", src = "FRED", auto.assign = TRUE)
+
+# Extract January 1980 CPI value
+cpi_1980 <- as.numeric(CPIAUCSL["1980-01-01"])
+
+# Extract the latest available CPI value
+cpi_latest <- as.numeric(tail(CPIAUCSL, 1))
+
+# Compute the official inflation factor for verification
+official_factor <- cpi_latest / cpi_1980
+shadowStat_factor <- official_factor*2.36
+
+# Use the provided ShadowStats' official inflation factor of 4.086
+# (Note: This seems to align with official CPI; ShadowStats 1980-based alternate is typically higher, e.g., ~9.64)
+
+# 1980 gold price peak
+gold_1980 <- 850  
+
+# Calculate inflation-adjusted gold price
+eGoldPrice4 <- gold_1980 * shadowStat_factor
+
+# Print the result
+# cat("Inflation-adjusted 1980 silver peak price using factor 4.086: $", round(adjusted_silver_price, 2), "per troy ounce\n")
+```
+
+January 1980 CPI: `r cpi_1980`.
+
+Latest CPI data from FRED (CPIAUCSL: CPI for All Urban Consumers, All Items): `r round(cpi_latest,2)` 
+
+Inflation factor (latest / 1980) based on ShadowStats: `r round(shadowStat_factor,2)`
+
+Hence, a USD 850 gold price in 1980, adjusted using ShadowStats CPI inflation factor = 850 x `r format(shadowStat_factor,nsmall = 2, big.mark = ",")` = USD `r format(eGoldPrice4,nsmall = 2, big.mark = ",")`
+
+## Gold Backing to US Debt Ratio
+
+Glenn Thomas used Youtuber maneco64 's methodology (see https://goldsurvivalguide.co.nz/gold-backing-to-debt-ratio-a-reset-21000-gold/) to calculate the gold backing to US debt ratio during the two previous episodes of currency “reset”  and used the ratio to estimate the price gold could possibly rise to: 
+
+1. In 1934, Roosevelt reset gold price from USD 20.67 per troy ounce to USD 35. At that time, gold backing to US debt ratio = US Debt / (US Gold Reserves x Gold Price) = USD 27 billion/(202.5 million ounces x 35) = 26%
+
+2. In 1980, the gold price was pushed to the all time high of USD 887.50. Gold backing to US debt ratio = US Debt / (US Gold Reserves x Gold Price) = $8777 billion/(261.5 million ounces x 887.5) = 26.4%
+
+I will therefore use 26% to estimate how high gold price need to rise to achieve a **26%** gold backing for the US debt.
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+#| message: false
+
+# Download US total gold reserves data from Treasury API
+base_url <- "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/gold_reserve"
+
+# page[number]=1 specifies the page number of the data to retrieve. APIs often paginate results to manage large datasets, splitting them into smaller chunks (pages). Setting page[number]=1 ensures the request starts with the first page of data. 
+# page[size]=10000 defines the number of records to return per page. By setting page[size]=10000, the API is instructed to return up to 10,000 records in a single page. This large page size is used to retrieve as much data as possible in one request, minimizing the need for multiple API calls. The Fiscal Data API allows a maximum page size of 10,000.
+response <- GET(base_url, query = list(
+  fields = "record_date,fine_troy_ounce_qty",
+  sort = "record_date",
+  `page[number]` = 1,
+  `page[size]` = 10000
+))
+
+# The command fromJSON(content(response, "text"), flatten = TRUE) is used to parse JSON data returned from an API request into a usable R data structure. 
+# response is the object returned by the GET function from the httr package after making an HTTP request to the Treasury API. It contains the server’s response, including the data, headers, and status code.
+# content(response, "text"): The content() function from the httr package extracts the content of the API response. The "text" argument specifies that the content should be extracted as a text string, which in this case is JSON-formatted text. This is necessary because the API returns data in JSON format, and content(response, "text") retrieves the raw JSON string without parsing it.
+# fromJSON(...): This function, from the jsonlite package, parses the JSON string into an R object, such as a list or data frame. It converts the structured JSON data into a format that R can work with, like a data frame for tabular data or a list for nested structures.
+# flatten = TRUE: The flatten argument in fromJSON() controls how nested JSON structures are handled. When set to TRUE, it flattens nested lists or arrays in the JSON data into a single-level data frame by combining nested fields into columns with dot-separated names (e.g., parent.child becomes a column name). This is particularly useful for APIs like the Treasury’s, where the JSON response may contain nested objects (e.g., metadata or sub-records). Flattening simplifies the resulting R object, making it easier to work with in subsequent data processing steps, such as filtering or grouping.
+content <- fromJSON(content(response, "text"), flatten = TRUE)
+data <- as.data.frame(content$data)
+data$fine_troy_ounce_qty <- as.numeric(data$fine_troy_ounce_qty)
+data$record_date <- as.Date(data$record_date)
+
+# Calculate total gold reserves at the end of each month
+gold_monthly <- data %>%
+  group_by(record_date) %>%
+  summarise(total_oz = sum(fine_troy_ounce_qty, na.rm = TRUE))
+totalGoldReserves = as.numeric(gold_monthly[dim(gold_monthly)[1],"total_oz"])
+
+# Base URL for Debt to the Penny
+url <- "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny"
+
+# Get the most recent record (sorted descending by date)
+params <- list(
+  sort = "-record_date",
+  `page[size]` = 5   # grab a few recent days for context
+)
+
+response <- GET(url, query = params)
+stop_for_status(response)
+
+data <- content(response, as = "text", encoding = "UTF-8") %>%
+  fromJSON() %>%
+  .$data %>%
+  as_tibble() %>%
+  mutate(
+    record_date = as.Date(record_date),
+    tot_pub_debt_out_amt = as.numeric(tot_pub_debt_out_amt),
+    debt_held_public_amt = as.numeric(debt_held_public_amt),
+    intragov_hold_amt    = as.numeric(intragov_hold_amt)
+  ) %>%
+  arrange(desc(record_date))
+
+# Show the most current figures
+latest <- data[1, ]
+
+publicDebt = as.numeric(latest$tot_pub_debt_out_amt)
+
+eGoldPrice5 = 0.26*publicDebt/totalGoldReserves
+```
+
+As at `r gold_monthly$record_date[dim(gold_monthly)[1]]`, total US gold reserves is **`r format(totalGoldReserves, nsmall = 2, big.mark = ",")` ounces**, and US total public debt is **USD `r format(publicDebt, nsmall = 2, big.mark = ",")`**.
+
+To achieve a **26%** gold backing for the US debt, gold price has to rise to **USD `r format(eGoldPrice5, nsmall = 2, big.mark = ",")`**
+
+## Gold Coverage Price
+
+The **Gold Coverage Price** is obtained by simply dividing the monetary base by the number of ounces of gold held by the Treasury. 
+
+The monetary base is also called base money, M0, or high-powered money. It is the total amount of a country's currency that is directly created or issued by the central bank. This is the narrowest official measure of money. It is defined as:
+
+1. Currency in circulation — Federal Reserve notes and coins held by the public and in commercial bank vaults; and
+
+2. Reserve balances — the electronic deposits that banks and other depository institutions hold in their accounts at the Federal Reserve
+
+It is the money the central bank itself creates and controls directly. Everything else in the broader money supply (M1, M2, TMS or True Money Supply, etc.) is built on top of this base through the banking system.
+
+<!-- Only the Fed can create or destroy standard money through **Open Market Operations (OMOs)**. Open market operations are the buying and selling of government securities (like Treasury bonds) in the open market by a central bank to manage the money supply and influence interest rates. When the Fed buys an asset, it creates standard money. When it sells an asset, it destroys standard money. -->
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+#| message: false
+
+# Download Monetary Base data from FRED 
+url <- "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BOGMBASE"
+data <- read_csv(url)
+
+# View the data (uncomment to inspect)
+# head(data)
+
+# Extract latest value
+latest_date <- max(data$observation_date)
+MBnow <- data %>%
+  filter(observation_date == latest_date) %>%
+  pull(BOGMBASE)
+eGoldPrice6 = MBnow*1e9/as.numeric(totalGoldReserves)
+```
+
+To back up the monetary base, which is currently **US$`r format(MBnow, nsmall = 2, big.mark = ",")` billion**, and a total US gold reserves of **`r format(totalGoldReserves, nsmall = 2, big.mark = ",")` ounces**, the price of gold per ounce has to rise to **US$`r format(eGoldPrice6,nsmall = 2, big.mark = ",")`**
+
+### Gold Backing for M2 Money Supply
+
+M2 Money Supply is a macroeconomic measure of the total volume of money in circulation, including both cash and other “near-monies” that can be converted relatively easily and quickly into spendable form. M2 can be calculated from the following formula:
+
+M2 = M1 (currency in circulation + demand deposits + other checkable deposits + traveler’s checks, though traveler’s checks are now negligible) + savings deposits (including money market deposit accounts) + small-denomination time deposits (CDs under $100k) + retail money market mutual fund (MMMF) shares.
+
+Another measure of money supply, called True Money Supply (TMS), is developed by Murray Rothbard and Joseph Salerno. The idea is that money is the generally accepted medium of exchange - the final means of payment. Something counts only if it is either actual currency/standard money held by the public, or a money substitute that is redeemable at par on demand and routinely used (or immediately convertible) as final payment.
+
+Typical TMS components include:
+
+1. Currency held by the public
+2. Demand deposits / other checkable deposits
+3. Savings deposits (treated as immediately available at par)
+4. U.S. Treasury and government deposits at the Fed and commercial banks
+5. Certain foreign official/commercial bank demand deposits
+
+Explicitly excluded (even though they appear in M2):
+
+1. Small time deposits / CDs (not immediately available without penalty; they are credit instruments)
+2. Retail money market mutual funds (these are equity shares in a portfolio of short-term credit instruments; redeeming them is not the same as a par claim on dollars, and counting them double-counts the underlying money that was transferred to the fund’s holdings)
+3. Traveler’s checks (in some formulations)
+
+TMS therefore starts from something close to a cleaned-up M2 and then subtracts the time deposits + MMMFs while adding government deposits that the Fed omits.
+
+TMS can be calculated using the following formula:
+
+TMS = M2 + Treasury deposits at Federal Reserve banks - Retail money funds 
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+#| message: false
+
+m2 <- fredr(
+  series_id = "M2SL"
+)
+m2 <- rename(m2, m2 = value)
+
+treasury <- fredr(
+  series_id = "TREASURY"
+)
+treasury <- rename(treasury, treasury = value)
+
+rmfns <- fredr(
+  series_id = "RMFNS"
+)
+rmfns <- rename(rmfns, rmfns = value)
+
+ms <-merge(m2,treasury,by="date")
+ms <-merge(ms,rmfns,by="date")
+
+ms <- ms |> 
+  select(date,m2,treasury,rmfns) 
+
+ms$tms = ms$m2 + ms$treasury - ms$rmfns
+
+eGoldPrice7 = ms[dim(ms)[1],"tms"]*1e9/as.numeric(gold_monthly[dim(gold_monthly)[1],"total_oz"])
+eGoldPrice8 = 0.4*ms[dim(ms)[1],"tms"]*1e9/as.numeric(gold_monthly[dim(gold_monthly)[1],"total_oz"])
+```
+
+Using TMS instead of M2, for **100%** gold backing, the price of gold has to rise to **USD `r format(eGoldPrice7,nsmall = 2, big.mark = ",")`**. For **40%** gold backing, the price of gold has to rise to **USD `r format(eGoldPrice8,nsmall = 2, big.mark = ",")`**.
+
+## Gold Backing for US Foreign Held USTs
+
+A hypothetical peak gold price can be assessed by dividing total foreign-held U.S. Treasuries (USTs) by U.S. official gold reserves for full-backing or a gold-standard reset thought experiment.
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+#| message: false
+
+# Download the data from FRED (total foreign holdings of US federal debt in billions of dollars)
+url <- "https://fred.stlouisfed.org/graph/fredgraph.csv?id=FDHBFIN"
+data <- read_csv(url)
+
+# View the data (uncomment to inspect)
+# head(data)
+
+# Extract F1980: Value for Q4 1980 (DATE = "1980-12-31")
+# F1980 <- data %>%
+#   filter(observation_date == "1980-12-31") %>%
+#   pull(FDHBFIN)
+
+# Extract latest value
+latest_date <- max(data$observation_date)
+Fnow <- data %>%
+  filter(observation_date == latest_date) %>%
+  pull(FDHBFIN)
+
+# US gold reserves (stable since the 1970s, in troy ounces)
+G <- 261498926
+
+# Peak gold price in 1980 ($/oz)
+# P1980 <- 850
+
+# Compute 1980 ratio: (US gold value) / F1980
+# F is in billions, so multiply by 1e9 for dollar comparison
+# ratio_1980 <- (G * P1980) / (F1980 * 1e9)
+
+# Target gold price to match 135% (1.35) ratio with current Fnow
+eGoldPrice9 = Fnow * 1e9 / G
+```
+
+Current total foreign-held U.S. Treasuries (USTs) is estimated to be about **USD `r format(Fnow * 1e9,nsmall = 2, big.mark = ",")`**, gold price per ounce would have to be **USD`r format(eGoldPrice9,nsmall = 2, big.mark = ",")`** for full backing.
+
+## China Trade Surplus
+
+Luke Gromen: The dollar is now wildly overvalued relative to gold. China ran a ~ USD 1.2 trillion trade surplus in 2025 (up from USD 990 billion in 2024) while importing a record ~975 tons of net gold. To "balance" just China's surplus via gold flows, gold would need to be priced at approximately USD 38,220 per ounce (simple division: surplus ÷ tons of gold). Gromen forecasts gold rising to USD 15,000–25,000 over the next 5–10 years (potentially up to USD 38,000–50,000 longer-term) as the mechanism to weaken the dollar.
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+#| message: false
+
+eGoldPrice10 = 38220
+```
+
+## Summary
+
+```{r}
+#| echo: false
+#| error: false
+#| warning: false
+#| message: false
+
+x = c(eGoldPrice1, eGoldPrice2, eGoldPrice3, eGoldPrice4, eGoldPrice5, eGoldPrice6, eGoldPrice7, eGoldPrice8, eGoldPrice9, eGoldPrice10)
+```
+
+The possible peak gold prices based on the above analyses range from **USD `r format(min(x),nsmall = 2, big.mark = ",")`** to **USD `r format(max(x),nsmall = 2, big.mark = ",")`**, with a mean of **USD `r format(mean(x),nsmall = 2, big.mark = ",")`** and median of **USD `r format(median(x),nsmall = 2, big.mark = ",")`**.
+
+## Sentiment for Gold Miners, GDX/Gold Price Ratio
+
+The following chart shows the sentiment for gold miners by plotting the GDX/Gold Price Ratio over time. 
+
+```{r, echo=FALSE, warning=FALSE}
+# Download historical data 
+
+getSymbols("GDX", src = "yahoo", from = start_date, auto.assign = TRUE)
+
+# Use Adjusted Close prices
+gdx_adj <- Ad(GDX)
+
+# Align dates and compute ratio (GDX price / Gold price)
+data <- merge(gdx_adj, gold_adj, all = FALSE)
+colnames(data) <- c("GDX", "Gold")
+data$Ratio <- as.numeric(data$GDX) / as.numeric(data$Gold)
+
+# Convert to data frame for plotting
+df <- data.frame(Date = index(data), Ratio = coredata(data$Ratio))
+df <- na.omit(df)
+
+# Historical average (mean of the entire period)
+hist_avg <- mean(df$Ratio, na.rm = TRUE)
+
+# Current ratio (most recent)
+current_ratio <- tail(df$Ratio, 1)
+current_date <- tail(df$Date, 1)
+
+# Percent above/below average
+percent_diff <- (current_ratio - hist_avg) / hist_avg * 100
+
+# Record max and min
+ratio_max <- max(df$Ratio, na.rm = TRUE)
+ratio_min <- min(df$Ratio, na.rm = TRUE)
+
+# Subtitle
+subtitle_text <- paste0(
+  "Current GDX/Gold Ratio: ", round(current_ratio, 4), "\n",
+  round(percent_diff, 1), "% ", ifelse(percent_diff >= 0, "above", "below"), 
+  " the historical average\n",
+  "Record Max: ", round(ratio_max, 4), " | Record Min: ", round(ratio_min, 4), "\n",
+  "Last Updated: ", format(current_date, "%B %d, %Y")
+)
+
+# Fixed x-position for label (using date arithmetic)
+max_date <- max(df$Date)
+label_x  <- max_date - (max_date - min(df$Date)) * 0.18   # Place near the right side
+
+# Plot
+ggplot(df, aes(x = Date, y = Ratio)) +
+  geom_line(color = "blue", linewidth = 1) +
+  geom_hline(yintercept = hist_avg, color = "red", linetype = "dashed", linewidth = 0.8) +
+  annotate("text", 
+           x = label_x, 
+           y = hist_avg * 1.08, 
+           label = paste("Historical Avg:", round(hist_avg, 4)), 
+           color = "red", fontface = "bold", size = 4) +
+  labs(title = "GDX / Gold Price Ratio Over Time",
+       subtitle = subtitle_text,
+       x = "Date", 
+       y = "GDX Price ÷ Gold Price (per ounce)",
+       caption = "Data source: Yahoo Finance (quantmod) | Gold = GC=F") +
+  theme_minimal(base_size = 12) +
+  theme(plot.subtitle = element_text(size = 10, hjust = 0.5, lineheight = 1.1),
+        plot.title = element_text(face = "bold")) +
+  scale_x_date(date_breaks = "2 years", date_labels = "%Y")
+```
+
+## Some Interesting Information about Gold
+
+1. [All of the World’s Gold, in One Visual](https://www.visualcapitalist.com/all-of-the-worlds-gold-in-one-visual/), published on November 28, 2025.
+
+
+**Disclaimer:** 
+
+The content provided on this blog is for informational and educational purposes only and does not constitute financial, investment, or professional advice. I am not a licensed financial advisor; the views expressed are solely my personal opinions based on logic and general observations. Financial markets are inherently volatile and unpredictable, and past performance is not indicative of future results.
+
+Readers are strongly encouraged to conduct independent research, perform thorough due diligence, and consult with qualified professionals before making any investment or financial decisions. By accessing and using this blog, you acknowledge and agree that the author bears no responsibility or liability for any losses, damages, or adverse outcomes that may result from reliance on the information presented herein.
