@@ -2,7 +2,7 @@
 
 Gold is returning to the centre of the world’s monetary system.
 
-The following are different methods for estimating how high gold price can rise.
+The following are different methods for estimating how high gold price can rise to.
 
 ```{r}
 #| echo: false
@@ -23,8 +23,6 @@ library(dplyr)
 library(scales)
 library(httr)
 library(jsonlite)
-
-fredr_set_key("66bb28de3f3aa9006378cee8dc205271") 
 
 # Download historical data from Yahoo
 start_date <- "2000-01-01" 
@@ -76,7 +74,7 @@ eGoldPrice2 =24*1627.50
 eGoldPrice3 =6.3*1627.50
 ```
 
-The recent bull market starts on October 20, 2022 with a closing price of **USD 1,627.50** per ounce. So if it should rise 24x as the 1970 bull market, its price should rise to **USD `r format(eGoldPrice2,nsmall = 2, big.mark = ",")`**; and **USD `r format(eGoldPrice3,nsmall = 2, big.mark = ",")`** if should rise 6.3x as the second one.
+The recent bull market starts on October 20, 2022 with a closing price of **USD 1,627.50** per ounce. So if it should rise 24x as the 1970 bull market, its price should rise to **USD `r paste(format(eGoldPrice2,nsmall = 2, big.mark = ","),"(=24*1627.50)") `**; and **USD `r paste(format(eGoldPrice3,nsmall = 2, big.mark = ","),"(=6.3*1627.50)")`** if should rise 6.3x as the second one.
 
 ## 1980 Inflation-Adjusted Gold Price of ATH in 1980s 
 
@@ -165,9 +163,6 @@ gold_1980 <- 850
 
 # Calculate inflation-adjusted gold price
 eGoldPrice4 <- gold_1980 * shadowStat_factor
-
-# Print the result
-# cat("Inflation-adjusted 1980 silver peak price using factor 4.086: $", round(adjusted_silver_price, 2), "per troy ounce\n")
 ```
 
 January 1980 CPI: `r cpi_1980`.
@@ -176,7 +171,7 @@ Latest CPI data from FRED (CPIAUCSL: CPI for All Urban Consumers, All Items): `r
 
 Inflation factor (latest / 1980) based on ShadowStats: `r round(shadowStat_factor,2)`
 
-Hence, a USD 850 gold price in 1980, adjusted using ShadowStats CPI inflation factor = 850 x `r format(shadowStat_factor,nsmall = 2, big.mark = ",")` = USD `r format(eGoldPrice4,nsmall = 2, big.mark = ",")`
+Hence, a USD 850 gold price in 1980, adjusted using ShadowStats CPI inflation factor = `r paste("850 x",  round(shadowStat_factor,2), "= USD", round(eGoldPrice4,2))`
 
 ## Gold Backing to US Debt Ratio
 
@@ -293,7 +288,7 @@ MBnow <- data %>%
 eGoldPrice6 = MBnow*1e9/as.numeric(totalGoldReserves)
 ```
 
-To back up the monetary base, which is currently **US$`r format(MBnow, nsmall = 2, big.mark = ",")` billion**, and a total US gold reserves of **`r format(totalGoldReserves, nsmall = 2, big.mark = ",")` ounces**, the price of gold per ounce has to rise to **US$`r format(eGoldPrice6,nsmall = 2, big.mark = ",")`**
+To back up the monetary base, which is currently **US$`r format(MBnow, nsmall = 2, big.mark = ",")` billion**, and a total US gold reserves of **`r format(totalGoldReserves, nsmall = 2, big.mark = ",")` ounces**, the price of gold per ounce has to rise to **US$`r paste(format(eGoldPrice6,nsmall = 2, big.mark = ","),"(=",MBnow*1e9,"/",as.numeric(totalGoldReserves),")")`**
 
 ### Gold Backing for M2 Money Supply
 
