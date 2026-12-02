@@ -230,13 +230,14 @@ window.Quarto = {
 
 <section id="how-high-can-gold-go" class="level1">
 <h1>How High Can Gold Go?</h1>
-<p>Gold is returning to the centre of the world’s monetary system.</p>
-<p>The following are different methods for estimating how high gold price can rise to.</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "GC=F"</code></pre>
 </div>
 </div>
+<p>Last updated on <strong>15 Nov 2026</strong></p>
+<p>Gold is returning to the centre of the world’s monetary system.</p>
+<p>The following are different methods for estimating how high gold price can rise to.</p>
 <section id="based-on-1980-bull-market-record-highs-and-dow" class="level2">
 <h2 class="anchored" data-anchor-id="based-on-1980-bull-market-record-highs-and-dow">Based on 1980 Bull Market Record Highs and DOW</h2>
 <p>Gold peaked at roughly USD 850/oz and the Dow Jones Industrial Average (DOW) closed around 873 on January 21, 1980 (the day of the gold peak). This produced a Dow/Gold ratio of approximately 1.</p>
@@ -245,23 +246,23 @@ window.Quarto = {
 <pre><code>[1] "DJI"</code></pre>
 </div>
 </div>
-<p>The current Dow Jones Industrial Average (DOW) is <strong>51,285.73</strong>, so gold price can rise to 51,285.73 in the current bull market.</p>
+<p>The current Dow Jones Industrial Average (DOW) is <strong>52,347.55</strong>, so gold price can rise to <strong>USD 52,347.55</strong> in the current bull market.</p>
 </section>
 <section id="based-on-previous-bull-market-record-highs" class="level2">
 <h2 class="anchored" data-anchor-id="based-on-previous-bull-market-record-highs">Based on Previous Bull Market Record Highs</h2>
 <p>The two prior secular gold bull markets are August 1970 to January 1980 for the 1970s bull market, and April 2001 to September 2011 for the 2000s bull market.</p>
 <p>During the secular bull market of the 1970s, gold rose by 2,400% over 113 months. In the 2000s secular bull market, it gained 630% over 125 months.</p>
-<p>The recent bull market starts on October 20, 2022 with a closing price of <strong>USD 1,627.50</strong> per ounce. So if it should rise 24x as the 1970 bull market, its price should rise to <strong>USD 39,060.00 (=24<em>1627.50)<strong>; and </strong>USD 10,253.25 (=6.3</em>1627.50)</strong> if should rise 6.3x as the second one.</p>
+<p>The recent bull market starts on October 20, 2022 with a closing price of <strong>USD 1,627.50</strong> per ounce. So if it should rise 24x as the 1970 bull market, its price should rise to <strong>USD 39,060.00 (=24 x 1627.50)</strong>; and <strong>USD 10,253.25 (=6.3 x 1627.50)</strong> if should rise 6.3x as the second one.</p>
 </section>
 <section id="inflation-adjusted-gold-price-of-ath-in-1980s" class="level2">
 <h2 class="anchored" data-anchor-id="inflation-adjusted-gold-price-of-ath-in-1980s">1980 Inflation-Adjusted Gold Price of ATH in 1980s</h2>
-<p>The all-time high (ATH) gold price from the 1980s bull market is USD 850 per troy ounce, reached on January 21, 1980.</p>
+<p>The all-time high (ATH) gold price from the 1980s bull market is <strong>USD 850</strong> per troy ounce, reached on January 21, 1980.</p>
 <p>Inflation-adjusted value today using U.S. CPI: <!-- (BLS CPI-U, All Urban Consumers) --></p>
 <ol type="1">
 <li>January 1980 CPI (1982-84=100 base) ≈ 77.8.</li>
 <li>Latest available (September 2026, seasonally adjusted) CPI ≈ 336.3 <!-- (seasonally adjusted series CPIAUCSL around 336.3; not seasonally adjusted around 336.9). --></li>
 <li>Multiplier ≈ 336.3 / 77.8 ≈ 4.32.</li>
-<li>So gold price can rise to USD 850 × 4.32 ≈ USD 3,672 in current dollars. <!-- Sources commonly cite a range of roughly $3,300–$3,600 depending on exact CPI series (annual average vs. monthly) and base month; more precise monthly matching for January 1980 to the most recent CPI puts it near the higher end of that range or slightly above --></li>
+<li>So gold price can rise to USD 850 × 4.32 ≈ <strong>USD 3,672</strong> in current dollars. <!-- Sources commonly cite a range of roughly $3,300–$3,600 depending on exact CPI series (annual average vs. monthly) and base month; more precise monthly matching for January 1980 to the most recent CPI puts it near the higher end of that range or slightly above --></li>
 </ol>
 <p>Since 1980, however, the U.S. Bureau of Labor Statistics (BLS) (<a href="https://www.bls.gov/cpi/data.htm">BLS CPI Data</a>) has revised the CPI (specifically the CPI-U for All Urban Consumers) calculation methodology in ways that generates lower reported inflation compared to the 1980 methodology. Major changes include:</p>
 <ol type="1">
@@ -291,14 +292,15 @@ window.Quarto = {
 <li>Include homeownership costs (e.g., mortgage interest, home prices) instead of OER.</li>
 <li>Avoid geometric weighting and hedonic adjustments.</li>
 <li>Then apply the 1980 Laspeyres formula to find out the correct CPI:<br>
-[ = ] where (p_t) is current prices, (p_0) is base-year prices, and (q_0) is base-year quantities.</li>
+<span class="math display">\[
+\text{CPI} = \frac{\sum (p_t \cdot q_0)}{\sum (p_0 \cdot q_0)} \times 100
+\]</span> where <span class="math inline">\(p_t\)</span> are current prices, <span class="math inline">\(p_0\)</span> are base-year prices, and <span class="math inline">\(q_0\)</span> are base-year quantities.</li>
 </ul>
 <p>However, raw price and quantity data for all CPI components using 1972-73 weights isn’t publicly available without significant reconstruction. Instead, we can use <a href="http://www.shadowstats.com/alternate_data/inflation-charts">ShadowStats</a>, which estimate CPI using the 1980 methodology.</p>
 <p>ShadowStats (by economist John Williams) provides an <strong>alternative CPI</strong> using the 1980 methodology. According to their data:</p>
 <ul>
-<li>The 1980-based CPI inflation rate is roughly <strong>2-3% higher annually</strong> than the official BLS CPI-U due to fixed weights, homeownership costs, and no hedonic adjustments.</li>
 <li>Official CPI-U in August 2025 is 317.9 (base 1982-84 = 100).</li>
-<li>ShadowStats estimates that if the 1980 methodology were used, cumulative inflation since 1980 would be ~2.5-3 times higher than official figures. Their alternate CPI index for 2025 is approximately <strong>700-800</strong> (base 1982-84 = 100).</li>
+<li>ShadowStats estimates that if the 1980 methodology were used, the CPI index should be approximately <strong>700-800</strong> (base 1982-84 = 100).</li>
 </ul>
 <p>Rough Calculation using ShadowStats’ estimate:</p>
 <ul>
@@ -315,20 +317,20 @@ window.Quarto = {
 </div>
 </div>
 <p>January 1980 CPI: 78.</p>
-<p>Latest CPI data from FRED (CPIAUCSL: CPI for All Urban Consumers, All Items): 336.3</p>
-<p>Inflation factor (latest / 1980) based on ShadowStats: 10.18</p>
-<p>Hence, a USD 850 gold price in 1980, adjusted using ShadowStats CPI inflation factor = 850 x 10.18 = USD 8648.89</p>
+<p>Latest CPI data from FRED (CPIAUCSL: CPI for All Urban Consumers, All Items): 337.48</p>
+<p>Inflation factor (latest / 1980) based on ShadowStats: 10.21 ( = 2.36 x 337.48/78)</p>
+<p>Hence, a USD 850 gold price in 1980, adjusted using ShadowStats CPI inflation factor = <strong>850 x 10.21 = USD 8679.19</strong></p>
 </section>
 <section id="gold-backing-to-us-debt-ratio" class="level2">
 <h2 class="anchored" data-anchor-id="gold-backing-to-us-debt-ratio">Gold Backing to US Debt Ratio</h2>
-<p>Glenn Thomas used Youtuber maneco64 ’s methodology (see https://goldsurvivalguide.co.nz/gold-backing-to-debt-ratio-a-reset-21000-gold/) to calculate the gold backing to US debt ratio during the two previous episodes of currency “reset” and used the ratio to estimate the price gold could possibly rise to:</p>
+<p><a href="https://goldsurvivalguide.co.nz/gold-backing-to-debt-ratio-a-reset-21000-gold/">Glenn Thomas used Youtuber maneco64 ’s methodology</a> to calculate the gold backing to US debt ratio during the two previous episodes of currency “reset” and used the ratio to estimate the price gold could possibly rise to:</p>
 <ol type="1">
 <li><p>In 1934, Roosevelt reset gold price from USD 20.67 per troy ounce to USD 35. At that time, gold backing to US debt ratio = US Debt / (US Gold Reserves x Gold Price) = USD 27 billion/(202.5 million ounces x 35) = 26%</p></li>
 <li><p>In 1980, the gold price was pushed to the all time high of USD 887.50. Gold backing to US debt ratio = US Debt / (US Gold Reserves x Gold Price) = $8777 billion/(261.5 million ounces x 887.5) = 26.4%</p></li>
 </ol>
 <p>I will therefore use 26% to estimate how high gold price need to rise to achieve a <strong>26%</strong> gold backing for the US debt.</p>
-<p>As at 2026-10-31, total US gold reserves is <strong>261,498,926.24 ounces</strong>, and US total public debt is <strong>USD 4.055612e+13</strong>.</p>
-<p>To achieve a <strong>26%</strong> gold backing for the US debt, gold price has to rise to <strong>USD 40,323.65</strong></p>
+<p>As at 2026-10-31, total US gold reserves is <strong>261,498,926.24 ounces</strong>, and US total public debt is <strong>USD 4.060851e+13</strong>.</p>
+<p>To achieve a <strong>26%</strong> gold backing for the US debt, gold price has to rise to <strong>USD 40,375.74( = 4.060851e+13/261,498,926.24)</strong></p>
 </section>
 <section id="gold-coverage-price" class="level2">
 <h2 class="anchored" data-anchor-id="gold-coverage-price">Gold Coverage Price</h2>
@@ -363,7 +365,8 @@ window.Quarto = {
 <p>TMS therefore starts from something close to a cleaned-up M2 and then subtracts the time deposits + MMMFs while adding government deposits that the Fed omits.</p>
 <p>TMS can be calculated using the following formula:</p>
 <p>TMS = M2 + Treasury deposits at Federal Reserve banks - Retail money funds</p>
-<p>Using TMS instead of M2, for <strong>100%</strong> gold backing, the price of gold has to rise to <strong>USD 77,099.86</strong>. For <strong>40%</strong> gold backing, the price of gold has to rise to <strong>USD 30,839.94</strong>.</p>
+<p>Using TMS instead of M2, for <strong>100%</strong> gold backing, the price of gold has to rise to <strong>USD 77,099.86</strong>. However, 100% gold backing for broad money (M2) is virtually nonexistent in modern monetary history, and partial backing around 40% has historically been the standard benchmark.</p>
+<p>For <strong>40%</strong> gold backing, the price of gold has to rise to <strong>USD 30,839.94</strong>.</p>
 </section>
 </section>
 <section id="gold-backing-for-us-foreign-held-usts" class="level2">
@@ -373,11 +376,11 @@ window.Quarto = {
 </section>
 <section id="china-trade-surplus" class="level2">
 <h2 class="anchored" data-anchor-id="china-trade-surplus">China Trade Surplus</h2>
-<p>Luke Gromen: The dollar is now wildly overvalued relative to gold. China ran a ~ USD 1.2 trillion trade surplus in 2025 (up from USD 990 billion in 2024) while importing a record ~975 tons of net gold. To “balance” just China’s surplus via gold flows, gold would need to be priced at approximately USD 38,220 per ounce (simple division: surplus ÷ tons of gold). Gromen forecasts gold rising to USD 15,000–25,000 over the next 5–10 years (potentially up to USD 38,000–50,000 longer-term) as the mechanism to weaken the dollar.</p>
+<p>According to Luke Gromen, the dollar is now wildly overvalued relative to gold. China ran a ~ USD 1.2 trillion trade surplus in 2025 (up from USD 990 billion in 2024) while importing a record ~975 tons of net gold. To “balance” just China’s surplus via gold flows, gold would need to be priced at approximately <strong>USD 38,220</strong> per ounce (simple division: surplus ÷ tons of gold). Gromen forecasts gold rising to <strong>USD 15,000–25,000</strong> over the next 5–10 years (potentially up to <strong>USD 38,000–50,000</strong> longer-term) as the mechanism to weaken the dollar.</p>
 </section>
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
-<p>The possible peak gold prices based on the above analyses range from <strong>USD 8,648.895</strong> to <strong>USD 77,099.86</strong>, with a mean of <strong>USD 35,234.65</strong> and median of <strong>USD 36,997.26</strong>.</p>
+<p>Excluding 100% gold backing for M2 True Money Supply, the possible peak gold prices based on the above analyses range from <strong>USD 8,679.19</strong> to <strong>USD 52,347.55</strong>, with a mean of <strong>USD 30,710.09</strong> and median of <strong>USD 35,774.53</strong>.</p>
 </section>
 <section id="sentiment-for-gold-miners-gdxgold-price-ratio" class="level2">
 <h2 class="anchored" data-anchor-id="sentiment-for-gold-miners-gdxgold-price-ratio">Sentiment for Gold Miners, GDX/Gold Price Ratio</h2>

@@ -1,9 +1,5 @@
 # How High Can Gold Go?
 
-Gold is returning to the centre of the world’s monetary system.
-
-The following are different methods for estimating how high gold price can rise to.
-
 ```{r}
 #| echo: false
 #| error: false
@@ -33,6 +29,11 @@ gold_adj <- Ad(`GC=F`)
 gold_df <- fortify.zoo(Ad(`GC=F`)) %>%           # Convert xts to data.frame
   rename(date = Index, GoldAdj = `GC=F.Adjusted`)
 ```
+Last updated on **`r format(Sys.Date(), "%d %b %Y")`**
+
+Gold is returning to the centre of the world’s monetary system.
+
+The following are different methods for estimating how high gold price can rise to.
 
 ## Based on 1980 Bull Market Record Highs and DOW
 
@@ -56,7 +57,7 @@ current_dow  <- as.numeric(tail(Cl(DJI), 1))
 eGoldPrice1 <- current_dow / 1
 ```
 
-The current Dow Jones Industrial Average (DOW) is **`r format(current_dow,nsmall = 2, big.mark = ",")`**, so gold price can rise to `r format(eGoldPrice1,nsmall = 2, big.mark = ",")` in the current bull market.
+The current Dow Jones Industrial Average (DOW) is **`r format(current_dow,nsmall = 2, big.mark = ",")`**, so gold price can rise to **USD `r format(eGoldPrice1,nsmall = 2, big.mark = ",")`** in the current bull market.
 
 ## Based on Previous Bull Market Record Highs
 
@@ -74,11 +75,11 @@ eGoldPrice2 =24*1627.50
 eGoldPrice3 =6.3*1627.50
 ```
 
-The recent bull market starts on October 20, 2022 with a closing price of **USD 1,627.50** per ounce. So if it should rise 24x as the 1970 bull market, its price should rise to **USD `r paste(format(eGoldPrice2,nsmall = 2, big.mark = ","),"(=24*1627.50)") `**; and **USD `r paste(format(eGoldPrice3,nsmall = 2, big.mark = ","),"(=6.3*1627.50)")`** if should rise 6.3x as the second one.
+The recent bull market starts on October 20, 2022 with a closing price of **USD 1,627.50** per ounce. So if it should rise 24x as the 1970 bull market, its price should rise to **USD `r paste(format(eGoldPrice2,nsmall = 2, big.mark = ","),"(=24 x 1627.50)") `**; and **USD `r paste(format(eGoldPrice3,nsmall = 2, big.mark = ","),"(=6.3 x 1627.50)")`** if should rise 6.3x as the second one.
 
 ## 1980 Inflation-Adjusted Gold Price of ATH in 1980s 
 
-The all-time high (ATH) gold price from the 1980s bull market is USD 850 per troy ounce, reached on January 21, 1980.
+The all-time high (ATH) gold price from the 1980s bull market is **USD 850** per troy ounce, reached on January 21, 1980.
 
 Inflation-adjusted value today using U.S. CPI:
 <!-- (BLS CPI-U, All Urban Consumers) -->
@@ -87,7 +88,7 @@ Inflation-adjusted value today using U.S. CPI:
 2. Latest available (September 2026, seasonally adjusted) CPI ≈ 336.3
 <!-- (seasonally adjusted series CPIAUCSL around 336.3; not seasonally adjusted around 336.9). -->
 3. Multiplier ≈ 336.3 / 77.8 ≈ 4.32.
-4. So gold price can rise to USD 850 × 4.32 ≈ USD 3,672 in current dollars.
+4. So gold price can rise to USD 850 × 4.32 ≈ **USD 3,672** in current dollars.
 <!-- Sources commonly cite a range of roughly $3,300–$3,600 depending on exact CPI series (annual average vs. monthly) and base month; more precise monthly matching for January 1980 to the most recent CPI puts it near the higher end of that range or slightly above -->
 
 Since 1980, however, the U.S. Bureau of Labor Statistics (BLS) ([BLS CPI Data](https://www.bls.gov/cpi/data.htm)) has revised the CPI (specifically the CPI-U for All Urban Consumers) calculation methodology in ways that generates lower reported inflation compared to the 1980 methodology. Major changes include:
@@ -113,18 +114,17 @@ To estimate today’s CPI using the 1980 methodology, we’d need to:
 - Include homeownership costs (e.g., mortgage interest, home prices) instead of OER.
 - Avoid geometric weighting and hedonic adjustments.
 - Then apply the 1980 Laspeyres formula to find out the correct CPI:  
-  \[
+  $$
   \text{CPI} = \frac{\sum (p_t \cdot q_0)}{\sum (p_0 \cdot q_0)} \times 100
-  \]
-  where \(p_t\) is current prices, \(p_0\) is base-year prices, and \(q_0\) is base-year quantities.
+  $$
+  where $p_t$ are current prices, $p_0$ are base-year prices, and $q_0$ are base-year quantities.
 
 However, raw price and quantity data for all CPI components using 1972-73 weights isn’t publicly available without significant reconstruction. Instead, we can use [ShadowStats](http://www.shadowstats.com/alternate_data/inflation-charts), which estimate CPI using the 1980 methodology.
 
 ShadowStats (by economist John Williams) provides an **alternative CPI** using the 1980 methodology. According to their data:
 
-- The 1980-based CPI inflation rate is roughly **2-3% higher annually** than the official BLS CPI-U due to fixed weights, homeownership costs, and no hedonic adjustments.
 - Official CPI-U in August 2025 is 317.9 (base 1982-84 = 100).
-- ShadowStats estimates that if the 1980 methodology were used, cumulative inflation since 1980 would be ~2.5-3 times higher than official figures. Their alternate CPI index for 2025 is approximately **700-800** (base 1982-84 = 100).
+- ShadowStats estimates that if the 1980 methodology were used, the CPI index should be approximately **700-800** (base 1982-84 = 100).
 
 Rough Calculation using ShadowStats’ estimate:
 
@@ -169,13 +169,13 @@ January 1980 CPI: `r cpi_1980`.
 
 Latest CPI data from FRED (CPIAUCSL: CPI for All Urban Consumers, All Items): `r round(cpi_latest,2)` 
 
-Inflation factor (latest / 1980) based on ShadowStats: `r round(shadowStat_factor,2)`
+Inflation factor (latest / 1980) based on ShadowStats: `r paste0(round(shadowStat_factor,2)," ( = 2.36 x ",round(cpi_latest,2),"/",cpi_1980,")")`
 
-Hence, a USD 850 gold price in 1980, adjusted using ShadowStats CPI inflation factor = `r paste("850 x",  round(shadowStat_factor,2), "= USD", round(eGoldPrice4,2))`
+Hence, a USD 850 gold price in 1980, adjusted using ShadowStats CPI inflation factor = **`r paste("850 x",  round(shadowStat_factor,2), "= USD", round(eGoldPrice4,2))`**
 
 ## Gold Backing to US Debt Ratio
 
-Glenn Thomas used Youtuber maneco64 's methodology (see https://goldsurvivalguide.co.nz/gold-backing-to-debt-ratio-a-reset-21000-gold/) to calculate the gold backing to US debt ratio during the two previous episodes of currency “reset”  and used the ratio to estimate the price gold could possibly rise to: 
+[Glenn Thomas used Youtuber maneco64 's methodology](https://goldsurvivalguide.co.nz/gold-backing-to-debt-ratio-a-reset-21000-gold/) to calculate the gold backing to US debt ratio during the two previous episodes of currency “reset”  and used the ratio to estimate the price gold could possibly rise to: 
 
 1. In 1934, Roosevelt reset gold price from USD 20.67 per troy ounce to USD 35. At that time, gold backing to US debt ratio = US Debt / (US Gold Reserves x Gold Price) = USD 27 billion/(202.5 million ounces x 35) = 26%
 
@@ -251,7 +251,7 @@ eGoldPrice5 = 0.26*publicDebt/totalGoldReserves
 
 As at `r gold_monthly$record_date[dim(gold_monthly)[1]]`, total US gold reserves is **`r format(totalGoldReserves, nsmall = 2, big.mark = ",")` ounces**, and US total public debt is **USD `r format(publicDebt, nsmall = 2, big.mark = ",")`**.
 
-To achieve a **26%** gold backing for the US debt, gold price has to rise to **USD `r format(eGoldPrice5, nsmall = 2, big.mark = ",")`**
+To achieve a **26%** gold backing for the US debt, gold price has to rise to **USD `r paste0(format(eGoldPrice5, nsmall = 2, big.mark = ","),"( = ", format(publicDebt, nsmall = 2, big.mark = ","),"/",format(totalGoldReserves, nsmall = 2, big.mark = ","),")")`** 
 
 ## Gold Coverage Price
 
@@ -351,7 +351,9 @@ eGoldPrice7 = ms[dim(ms)[1],"tms"]*1e9/as.numeric(gold_monthly[dim(gold_monthly)
 eGoldPrice8 = 0.4*ms[dim(ms)[1],"tms"]*1e9/as.numeric(gold_monthly[dim(gold_monthly)[1],"total_oz"])
 ```
 
-Using TMS instead of M2, for **100%** gold backing, the price of gold has to rise to **USD `r format(eGoldPrice7,nsmall = 2, big.mark = ",")`**. For **40%** gold backing, the price of gold has to rise to **USD `r format(eGoldPrice8,nsmall = 2, big.mark = ",")`**.
+Using TMS instead of M2, for **100%** gold backing, the price of gold has to rise to **USD `r format(eGoldPrice7,nsmall = 2, big.mark = ",")`**. However, 100% gold backing for broad money (M2) is virtually nonexistent in modern monetary history, and partial backing around 40% has historically been the standard benchmark. 
+
+For **40%** gold backing, the price of gold has to rise to **USD `r format(eGoldPrice8,nsmall = 2, big.mark = ",")`**.
 
 ## Gold Backing for US Foreign Held USTs
 
@@ -399,7 +401,7 @@ Current total foreign-held U.S. Treasuries (USTs) is estimated to be about **USD
 
 ## China Trade Surplus
 
-Luke Gromen: The dollar is now wildly overvalued relative to gold. China ran a ~ USD 1.2 trillion trade surplus in 2025 (up from USD 990 billion in 2024) while importing a record ~975 tons of net gold. To "balance" just China's surplus via gold flows, gold would need to be priced at approximately USD 38,220 per ounce (simple division: surplus ÷ tons of gold). Gromen forecasts gold rising to USD 15,000–25,000 over the next 5–10 years (potentially up to USD 38,000–50,000 longer-term) as the mechanism to weaken the dollar.
+According to Luke Gromen, the dollar is now wildly overvalued relative to gold. China ran a ~ USD 1.2 trillion trade surplus in 2025 (up from USD 990 billion in 2024) while importing a record ~975 tons of net gold. To "balance" just China's surplus via gold flows, gold would need to be priced at approximately **USD 38,220** per ounce (simple division: surplus ÷ tons of gold). Gromen forecasts gold rising to **USD 15,000–25,000** over the next 5–10 years (potentially up to **USD 38,000–50,000** longer-term) as the mechanism to weaken the dollar.
 
 ```{r}
 #| echo: false
@@ -418,10 +420,10 @@ eGoldPrice10 = 38220
 #| warning: false
 #| message: false
 
-x = c(eGoldPrice1, eGoldPrice2, eGoldPrice3, eGoldPrice4, eGoldPrice5, eGoldPrice6, eGoldPrice7, eGoldPrice8, eGoldPrice9, eGoldPrice10)
+x = c(eGoldPrice1, eGoldPrice2, eGoldPrice3, eGoldPrice4, eGoldPrice5, eGoldPrice6, eGoldPrice8, eGoldPrice9, eGoldPrice10)
 ```
 
-The possible peak gold prices based on the above analyses range from **USD `r format(min(x),nsmall = 2, big.mark = ",")`** to **USD `r format(max(x),nsmall = 2, big.mark = ",")`**, with a mean of **USD `r format(mean(x),nsmall = 2, big.mark = ",")`** and median of **USD `r format(median(x),nsmall = 2, big.mark = ",")`**.
+Excluding 100% gold backing for M2 True Money Supply, the possible peak gold prices based on the above analyses range from **USD `r format(min(x),nsmall = 2, big.mark = ",")`** to **USD `r format(max(x),nsmall = 2, big.mark = ",")`**, with a mean of **USD `r format(mean(x),nsmall = 2, big.mark = ",")`** and median of **USD `r format(median(x),nsmall = 2, big.mark = ",")`**.
 
 ## Sentiment for Gold Miners, GDX/Gold Price Ratio
 
