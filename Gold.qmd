@@ -493,10 +493,6 @@ ggplot(df, aes(x = Date, y = Ratio)) +
   scale_x_date(date_breaks = "2 years", date_labels = "%Y")
 ```
 
-## Some Interesting Information about Gold
-
-1. [All of the World’s Gold, in One Visual](https://www.visualcapitalist.com/all-of-the-worlds-gold-in-one-visual/), published on November 28, 2025.
-
 
 **Disclaimer:** 
 
